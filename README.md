@@ -1,5 +1,13 @@
 # Credit Risk Analytics · HMDA 2024–2025
 
+[Comparateur interactif](https://aayloukou.github.io/credit-risk-analytics/#comparison) · [English summary](https://aayloukou.github.io/credit-risk-analytics/en.html) · [Calculs exécutés](analysis.ipynb)
+
+### Prévisions et refus observés
+
+Les 288 017 dossiers du test 2025 sont répartis par score croissant. D10 regroupe les scores les plus élevés. Un écart positif indique une sous-estimation. Contrôler la calibration avant toute analyse des écarts entre groupes. Un bon classement global peut masquer des erreurs locales.
+
+Lancer `python3 render.py` depuis la racine pour régénérer les deux pages à partir des résultats enregistrés. Le module `comparison.py` contrôle les agrégats et calcule les écarts avant publication. Le bouton Imprimer / PDF utilise le navigateur.
+
 **[Lire l’étude interactive en français](https://aayloukou.github.io/credit-risk-analytics/)** · [Notebook](analysis.ipynb) · [Résultats numériques](results.json)
 
 Comment les décisions d’octroi évoluent-elles pour l’achat d’une résidence principale aux États-Unis ? Le projet analyse des décisions historiques. Aucun score de solvabilité individuel n’est fourni.

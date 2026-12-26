@@ -77,3 +77,6 @@ Le seuil de {pct(r['threshold'])} correspond au 90ᵉ percentile des scores d’
 s=s.replace('-0.48 pt','−0,48 pt')
 Path('docs').mkdir(exist_ok=True)
 Path('docs/index.html').write_text(s,encoding='utf-8')
+
+from comparison import publish
+publish()
