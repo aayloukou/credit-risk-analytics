@@ -1,0 +1,33 @@
+name: HMDA
+on:
+  workflow_dispatch:
+  push:
+    paths: ['extract.py','study.py','.github/workflows/study.yml']
+permissions:
+  contents: write
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - id: data
+        uses: actions/cache@v4
+        with:
+          path: |
+            202*.pkl
+            202*.json
+          key: snapshots-${{ hashFiles('extract.py') }}
+      - if: steps.data.outputs.cache-hit != 'true'
+        run: python extract.py
+      - run: |
+          git add 2024.json 2025.json
+          if test -f study.py; then python study.py; git add results.json; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Contrôler les millésimes HMDA et enregistrer les résultats agrégés"
+          git push
