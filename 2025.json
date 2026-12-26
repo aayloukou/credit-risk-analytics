@@ -1,0 +1,16 @@
+{
+  "url": "https://files.ffiec.cfpb.gov/static-data/snapshot/2025/2025_public_lar_csv.zip",
+  "sha256": "9b25c05d15704a49889e585a930e0273fecbe3f3eade44cb6ee773d6ab628ff2",
+  "total": 13543606,
+  "actions": {
+    "1": 3006610,
+    "2": 133134,
+    "3": 512213,
+    "4": 678481,
+    "5": 169008,
+    "6": 1022353,
+    "7": 47679,
+    "8": 137720
+  },
+  "sample": 292132
+}
